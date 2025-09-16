@@ -6,12 +6,16 @@ import { LoginFormData, RegisterFormData } from '../types';
 export async function login(data: LoginFormData) {
   const supabase = await createClient();
 
+  // TODO: Implement rate limiting for login attempts to prevent brute-force attacks.
+  // This might involve a dedicated rate-limiting service or middleware.
+
   const { error } = await supabase.auth.signInWithPassword({
     email: data.email,
     password: data.password,
   });
 
   if (error) {
+    // TODO: Consider implementing an account lockout policy after a certain number of failed attempts.
     return { error: error.message };
   }
 
